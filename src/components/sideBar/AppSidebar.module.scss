@@ -1,0 +1,138 @@
+@use '../../styles/tokens.scss' as *;
+
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: $space-5;
+  width: $sidebar-width;
+  flex-shrink: 0;
+  padding-block: $space-4;
+  padding-inline: $space-3;
+  background: $color-surface;
+  border-inline-end: 1px solid $color-line;
+  color: $color-ink;
+}
+
+.brand {
+  // Keep brand mark + Latin product name LTR so RTL layout does not mirror branding.
+  direction: ltr;
+  unicode-bidi: isolate;
+  display: flex;
+  align-items: center;
+  gap: $space-2;
+  padding-inline: $space-2;
+}
+
+.mark {
+  width: 28px;
+  height: 28px;
+  border-radius: $radius-sm;
+  background: $color-primary;
+  flex-shrink: 0;
+}
+
+.brandText {
+  display: flex;
+  flex-direction: column;
+  gap: $space-1;
+}
+
+.brandName {
+  font-size: $font-size-small;
+  font-weight: $font-weight-h2;
+  line-height: $line-height-heading;
+  color: $color-ink;
+}
+
+.brandSub {
+  font-size: $font-size-label;
+  color: $color-ink-muted;
+  letter-spacing: $letter-spacing-label;
+  text-transform: $text-transform-label;
+}
+
+.nav {
+  display: flex;
+  flex-direction: column;
+  gap: $space-1;
+}
+
+.navItem,
+.navItemDisabled {
+  display: block;
+  padding-block: $space-2;
+  padding-inline: $space-3;
+  border-radius: $radius-sm;
+  font-size: $font-size-small;
+  font-weight: 600;
+  text-decoration: none;
+  color: $color-ink-muted;
+}
+
+.navItem:hover {
+  background: $color-primary-wash;
+  color: $color-primary-deep;
+}
+
+.navItem:focus-visible {
+  outline: none;
+  box-shadow: $focus-ring;
+}
+
+.navItemActive {
+  background: $color-primary;
+  color: $color-surface;
+}
+
+.navItemActive:hover {
+  background: $color-primary-deep;
+  color: $color-surface;
+}
+
+.navItemDisabled {
+  color: $color-disabled-text;
+  cursor: not-allowed;
+}
+
+.navShort {
+  display: none;
+}
+
+@media (max-width: 800px) {
+  .sidebar {
+    width: $sidebar-width-collapsed;
+    align-items: center;
+    padding-inline: $space-2;
+  }
+
+  .brandText {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+
+  .navItem,
+  .navItemDisabled {
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    display: grid;
+    place-items: center;
+  }
+
+  .navFull {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+
+  .navShort {
+    display: inline;
+    font-size: $font-size-small;
+    font-weight: 700;
+  }
+}

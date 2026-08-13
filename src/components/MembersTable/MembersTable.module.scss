@@ -1,0 +1,141 @@
+@use '../../styles/tokens.scss' as *;
+
+.panel {
+  border: 1px solid $color-line;
+  border-radius: $radius-md;
+  background: $color-surface;
+  overflow: hidden;
+  padding: $space-3;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: $space-3;
+  margin-block-end: $space-3;
+}
+
+.search {
+  flex: 1 1 240px;
+  max-width: 420px;
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-2;
+}
+
+.filter {
+  min-width: 140px;
+}
+
+.memberCell {
+  display: flex;
+  flex-direction: column;
+  gap: $space-1;
+  min-width: 160px;
+}
+
+.memberName {
+  color: $color-ink;
+  font-weight: 600;
+}
+
+.memberMeta {
+  color: $color-ink-muted;
+  font-size: $font-size-small;
+  font-variant-numeric: $font-variant-numeric-tabular;
+}
+
+.tier {
+  text-transform: capitalize;
+  color: $color-ink;
+}
+
+.numeric {
+  font-variant-numeric: $font-variant-numeric-tabular;
+}
+
+.clickableRow {
+  cursor: pointer;
+}
+
+.table {
+  :global(.ant-table) {
+    background: transparent;
+  }
+
+  :global(.ant-table-thead > tr > th) {
+    color: $color-ink-muted;
+    font-size: $font-size-label;
+    font-weight: $font-weight-label;
+    letter-spacing: $letter-spacing-label;
+    text-transform: $text-transform-label;
+    background: $color-surface;
+    border-block-end-color: $color-line;
+  }
+
+  :global(.ant-table-tbody > tr > td) {
+    border-block-end-color: $color-line;
+  }
+
+  :global(.ant-pagination) {
+    margin-block-start: $space-3;
+    margin-block-end: 0;
+  }
+
+  :global(.ant-pagination-item-active) {
+    border-color: $color-primary;
+
+    a {
+      color: $color-primary;
+    }
+  }
+}
+
+.error {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $space-3;
+  padding: $space-3;
+  border-radius: $radius-sm;
+  border: 1px solid rgba($color-danger, 0.22);
+  background: rgba($color-danger, 0.06);
+
+  p {
+    margin: 0;
+    color: $color-ink;
+  }
+}
+
+.retry {
+  border: 1px solid rgba($color-danger, 0.28);
+  border-radius: $radius-sm;
+  background: $color-surface;
+  color: $color-danger;
+  padding-block: $space-1;
+  padding-inline: $space-3;
+  font-size: $font-size-small;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.retry:focus-visible {
+  outline: none;
+  box-shadow: $focus-ring;
+}
+
+@media (max-width: 720px) {
+  .toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .search {
+    max-width: none;
+  }
+}

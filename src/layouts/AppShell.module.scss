@@ -1,0 +1,28 @@
+@use '../styles/tokens.scss' as *;
+
+.shell {
+  display: flex;
+  min-height: 100vh;
+  background: $color-canvas;
+}
+
+.content {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  background: $color-canvas;
+}
+
+.main {
+  padding: $space-4;
+  display: flex;
+  flex-direction: column;
+  gap: $space-4;
+}
+
+@media (max-width: 800px) {
+  .main {
+    padding: $space-3;
+  }
+}

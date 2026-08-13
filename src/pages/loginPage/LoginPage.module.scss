@@ -1,0 +1,109 @@
+@use '../../styles/tokens.scss' as *;
+
+.page {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: $space-4;
+  background: $color-canvas;
+}
+
+.card {
+  width: min(100%, 400px);
+  display: flex;
+  flex-direction: column;
+  gap: $space-3;
+  padding: $space-5;
+  border: 1px solid $color-line;
+  border-radius: $radius-lg;
+  background: $color-surface;
+}
+
+.title {
+  margin: 0;
+  color: $color-ink;
+  font-size: $font-size-h1;
+  font-weight: $font-weight-h1;
+  line-height: $line-height-heading;
+}
+
+.subtitle {
+  margin: 0;
+  margin-block-end: $space-2;
+  color: $color-ink-muted;
+  font-size: $font-size-small;
+  line-height: $line-height-body;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: $space-1;
+}
+
+.label {
+  color: $color-ink-muted;
+  font-size: $font-size-label;
+  font-weight: $font-weight-label;
+  letter-spacing: $letter-spacing-label;
+  text-transform: $text-transform-label;
+}
+
+.input {
+  border: 1px solid $color-line;
+  border-radius: $radius-sm;
+  padding-block: $space-2;
+  padding-inline: $space-3;
+  color: $color-ink;
+  font-size: $font-size-body;
+  line-height: $line-height-body;
+  background: $color-surface;
+}
+
+.input:focus {
+  outline: none;
+  box-shadow: $focus-ring;
+  border-color: $color-primary;
+}
+
+.fieldError {
+  color: $color-danger;
+  font-size: $font-size-small;
+}
+
+.apiError {
+  margin: 0;
+  padding-block: $space-2;
+  padding-inline: $space-3;
+  border-radius: $radius-sm;
+  background: rgba($color-danger, 0.08);
+  color: $color-danger;
+  font-size: $font-size-small;
+}
+
+.submit {
+  margin-block-start: $space-2;
+  border: 0;
+  border-radius: $radius-sm;
+  background: $color-primary;
+  color: $color-surface;
+  padding-block: $space-2;
+  padding-inline: $space-4;
+  font-size: $font-size-body;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.submit:hover:not(:disabled) {
+  background: $color-primary-deep;
+}
+
+.submit:focus-visible {
+  outline: none;
+  box-shadow: $focus-ring;
+}
+
+.submit:disabled {
+  opacity: 0.7;
+  cursor: wait;
+}

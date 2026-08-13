@@ -1,0 +1,59 @@
+@use '../../styles/tokens.scss' as *;
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: $space-1;
+  padding-block: $space-1;
+  padding-inline: $space-2;
+  border-radius: $radius-sm;
+  border: 1px solid $color-line;
+  background: $color-surface;
+  font-size: $font-size-small;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.marker {
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  flex-shrink: 0;
+  background: $color-ink-muted;
+}
+
+.label {
+  color: $color-ink;
+  font-weight: 600;
+}
+
+.active {
+  border-color: rgba($color-success, 0.35);
+  background: rgba($color-success, 0.08);
+
+  .marker {
+    background: $color-success;
+    border-radius: 50%;
+  }
+}
+
+.paused {
+  border-color: rgba($color-warning, 0.4);
+  background: rgba($color-warning, 0.1);
+
+  .marker {
+    background: $color-warning;
+    border-radius: 2px; // square — distinct from active circle
+  }
+}
+
+.expired {
+  border-color: rgba($color-danger, 0.35);
+  background: rgba($color-danger, 0.08);
+
+  .marker {
+    background: $color-danger;
+    border-radius: 1px; // diamond via rotate
+    transform: rotate(45deg);
+  }
+}

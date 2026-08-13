@@ -1,0 +1,80 @@
+@use 'sass:color';
+
+// ---------------------------------------------------------------------------
+// Riverside Sports Club — design tokens
+// Prefer these over hardcoded values in component SCSS modules.
+// ---------------------------------------------------------------------------
+
+// Colors (canonical palette)
+$color-primary: #2b5aa7;
+$color-primary-deep: #21467f;
+$color-primary-wash: #eef3fa;
+$color-ink: #1c2430;
+$color-ink-muted: #57616f;
+$color-line: #dde3ea;
+$color-success: #2e9e6b;
+$color-warning: #d99a0b;
+$color-danger: #d0453f;
+
+// Surfaces (derived from palette — light theme only)
+$color-surface: #ffffff;
+$color-canvas: $color-primary-wash;
+$color-skeleton: color.mix($color-line, $color-primary-wash, 55%);
+$color-disabled-text: color.mix($color-ink-muted, $color-line, 55%);
+
+// Typography — font stacks (Arabic-capable)
+$font-sans:
+  'Segoe UI',
+  'Helvetica Neue',
+  Arial,
+  'Noto Sans',
+  'Noto Naskh Arabic',
+  'Geeza Pro',
+  'Arabic UI Text',
+  sans-serif;
+
+// Typography — size
+$font-size-display: 32px;
+$font-size-h1: 24px;
+$font-size-h2: 19px;
+$font-size-body: 16px;
+$font-size-small: 14px;
+$font-size-label: 11px;
+
+// Typography — weight
+$font-weight-display: 650;
+$font-weight-h1: 650;
+$font-weight-h2: 650;
+$font-weight-body: 400;
+$font-weight-small: 400;
+$font-weight-label: 600;
+
+// Typography — line height
+$line-height-body: 1.5;
+$line-height-heading: 1.2;
+
+// Typography — label extras
+$letter-spacing-label: 0.06em;
+$text-transform-label: uppercase;
+
+// Tabular figures for stacked metrics / tables
+$font-variant-numeric-tabular: tabular-nums;
+
+// Spacing — 8px grid with 4px half-step
+$space-1: 4px; // icon to label
+$space-2: 8px; // related elements
+$space-3: 12px; // card gaps / cell padding
+$space-4: 16px; // card / screen padding
+$space-5: 24px; // section separation
+
+// Shape
+$radius-sm: 6px;
+$radius-md: 8px;
+$radius-lg: 10px;
+
+// Focus ring (accessible, palette-aligned)
+$focus-ring: 0 0 0 2px $color-surface, 0 0 0 4px $color-primary;
+
+// Layout
+$sidebar-width: 232px;
+$sidebar-width-collapsed: 72px;

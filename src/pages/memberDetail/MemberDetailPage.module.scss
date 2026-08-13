@@ -1,0 +1,92 @@
+@use '../../styles/tokens.scss' as *;
+
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: $space-4;
+}
+
+.topBar {
+  display: flex;
+  align-items: center;
+}
+
+.back {
+  padding-inline-start: 0;
+}
+
+.backArrow {
+  display: inline-block;
+}
+
+.headerCard,
+.sectionCard,
+.confidential {
+  border-radius: $radius-md;
+}
+
+.headerRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: $space-3;
+  margin-block-end: $space-4;
+}
+
+.memberName {
+  margin: 0;
+  color: $color-ink;
+  font-size: $font-size-h1;
+  font-weight: $font-weight-h1;
+  line-height: $line-height-heading;
+}
+
+.memberNumber {
+  margin: $space-1 0 0;
+  color: $color-ink-muted;
+  font-size: $font-size-small;
+  font-variant-numeric: $font-variant-numeric-tabular;
+}
+
+.headerMeta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: $space-2;
+}
+
+.progressLabel {
+  margin: 0 0 $space-3;
+  color: $color-ink;
+  font-size: $font-size-body;
+  font-variant-numeric: $font-variant-numeric-tabular;
+}
+
+.progressNote {
+  margin: $space-2 0 0;
+  color: $color-ink-muted;
+  font-size: $font-size-small;
+}
+
+.confidential {
+  background: rgba($color-warning, 0.06);
+  border: 1px solid rgba($color-warning, 0.28);
+  border-radius: $radius-md;
+  overflow: hidden;
+}
+
+.statusMark {
+  font-size: 11px;
+}
+
+.notFound {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: $space-3;
+  padding: $space-4;
+  border: 1px solid $color-line;
+  border-radius: $radius-md;
+  background: $color-surface;
+}
