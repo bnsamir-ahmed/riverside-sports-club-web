@@ -11,10 +11,12 @@ import {
   Skeleton,
   Table,
   Tag,
+  Pagination,
 } from 'antd'
 import type { ColumnsType, TablePaginationConfig } from 'antd/es/table'
 import { StatusBadge } from '../../components/statusBadge/StatusBadge.tsx'
 import { useErrorToast } from '../../hooks/useErrorToast.ts'
+import { useIsMobile } from '../../hooks/useMediaQuery.ts'
 import { formatDate, formatNumber } from '../../i18n/format.ts'
 import { useLocale } from '../../i18n/LocaleProvider.tsx'
 import { useMemberDetail } from '../../hooks/useMemberDetail.ts'
@@ -60,6 +62,7 @@ function MemberDetailPage() {
   const navigate = useNavigate()
   const location = useLocation()
   const { tName, locale, t, dir } = useLocale()
+  const isMobile = useIsMobile()
   const [sessionsPage, setSessionsPage] = useState(1)
 
   const membersSearch =
@@ -249,7 +252,7 @@ function MemberDetailPage() {
         </div>
         <Descriptions
           size="small"
-          column={2}
+          column={{ xs: 1, md: 2 }}
           items={[
             { key: 'email', label: t('detail.email'), children: member.email },
             {
@@ -340,6 +343,68 @@ function MemberDetailPage() {
               </Button>
             }
           />
+        ) : isMobile ? (
+          <div>
+            {sessionsQuery.isPending ||
+            (sessionsQuery.isFetching && !sessionsQuery.data) ? (
+              <div aria-busy="true" className={styles.sessionList}>
+                {Array.from({ length: 3 }, (_, index) => (
+                  <div key={index} className={styles.sessionCard}>
+                    <Skeleton active title={{ width: '50%' }} paragraph={{ rows: 2 }} />
+                  </div>
+                ))}
+              </div>
+            ) : (sessionsQuery.data?.data.length ?? 0) === 0 ? (
+              <Empty description={t('detail.sessionsEmpty')} />
+            ) : (
+              <ul className={styles.sessionList}>
+                {sessionsQuery.data?.data.map((session) => (
+                  <li key={session.id} className={styles.sessionCard}>
+                    <div className={styles.sessionHead}>
+                      <div>
+                        <p className={styles.sessionClass}>
+                          {tName(session.className)}
+                        </p>
+                        <p className={styles.sessionDate}>
+                          {formatDate(session.date, locale)}
+                        </p>
+                      </div>
+                      <SessionStatusTag status={session.status} />
+                    </div>
+                    <dl className={styles.sessionMeta}>
+                      <div>
+                        <dt>{t('detail.col.duration')}</dt>
+                        <dd>
+                          {t('detail.durationMin', {
+                            minutes: formatNumber(
+                              session.durationMinutes,
+                              locale,
+                            ),
+                          })}
+                        </dd>
+                      </div>
+                      <div>
+                        <dt>{t('detail.col.coach')}</dt>
+                        <dd>{session.coach}</dd>
+                      </div>
+                    </dl>
+                  </li>
+                ))}
+              </ul>
+            )}
+
+            {(sessionsQuery.data?.meta.total ?? 0) > 0 ? (
+              <Pagination
+                className={styles.mobilePagination}
+                current={sessionsPagination.current}
+                pageSize={sessionsPagination.pageSize}
+                total={sessionsPagination.total}
+                showSizeChanger={false}
+                simple
+                onChange={(page) => setSessionsPage(page)}
+              />
+            ) : null}
+          </div>
         ) : (
           <Table<MemberSession>
             rowKey="id"

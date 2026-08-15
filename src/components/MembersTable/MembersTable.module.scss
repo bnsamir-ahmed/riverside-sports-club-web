@@ -28,8 +28,81 @@
   gap: $space-2;
 }
 
+.sort,
 .filter {
   min-width: 140px;
+}
+
+.nativeInput,
+.nativeSelect {
+  width: 100%;
+  min-height: 44px;
+  border: 1px solid $color-line;
+  border-radius: $radius-sm;
+  padding-block: $space-2;
+  padding-inline: $space-3;
+  color: $color-ink;
+  font-size: $font-size-body;
+  line-height: $line-height-body;
+  background: $color-surface;
+}
+
+.nativeInput {
+  min-width: 0;
+  appearance: none;
+}
+
+.nativeInput[type='search']::-webkit-search-decoration {
+  appearance: none;
+}
+
+.nativeInput::placeholder {
+  color: $color-ink-muted;
+}
+
+.nativeInput:focus,
+.nativeSelect:focus {
+  outline: none;
+  box-shadow: $focus-ring;
+  border-color: $color-primary;
+}
+
+.selectWrap {
+  position: relative;
+  display: block;
+  width: 100%;
+  min-width: 0;
+}
+
+.selectWrap::after {
+  content: '';
+  position: absolute;
+  inset-inline-end: 14px;
+  top: 50%;
+  width: 8px;
+  height: 8px;
+  border-inline-end: 2px solid $color-ink-muted;
+  border-block-end: 2px solid $color-ink-muted;
+  transform: translateY(-70%) rotate(45deg);
+  pointer-events: none;
+}
+
+.nativeSelect {
+  appearance: none;
+  padding-inline-end: 36px;
+  text-overflow: ellipsis;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }
 
 .memberCell {
@@ -129,13 +202,117 @@
   box-shadow: $focus-ring;
 }
 
-@media (max-width: 720px) {
+.cardList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: $space-2;
+}
+
+.memberCard,
+.cardSkeleton {
+  width: 100%;
+  border: 1px solid $color-line;
+  border-radius: $radius-sm;
+  background: $color-surface;
+  padding: $space-3;
+}
+
+.memberCard {
+  display: flex;
+  flex-direction: column;
+  gap: $space-3;
+  text-align: start;
+  color: inherit;
+  cursor: pointer;
+}
+
+.memberCard:hover {
+  border-color: $color-primary;
+  background: $color-primary-wash;
+}
+
+.memberCard:focus-visible {
+  outline: none;
+  box-shadow: $focus-ring;
+}
+
+.cardHead {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: $space-2;
+}
+
+.cardStats {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: $space-2;
+  margin: 0;
+
+  div {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: $space-3;
+  }
+
+  dt {
+    color: $color-ink-muted;
+    font-size: $font-size-label;
+    font-weight: $font-weight-label;
+    letter-spacing: $letter-spacing-label;
+    text-transform: $text-transform-label;
+  }
+
+  dd {
+    margin: 0;
+    color: $color-ink;
+    font-size: $font-size-small;
+  }
+}
+
+.empty {
+  margin: 0;
+  padding-block: $space-4;
+  color: $color-ink-muted;
+  text-align: center;
+}
+
+.mobilePagination {
+  display: flex;
+  justify-content: center;
+  margin-block-start: $space-3;
+}
+
+@media (max-width: $bp-mobile) {
+  .panel {
+    overflow: visible;
+  }
+
   .toolbar {
     flex-direction: column;
     align-items: stretch;
   }
 
-  .search {
+  .search,
+  .sort,
+  .filter,
+  .nativeInput,
+  .selectWrap {
     max-width: none;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .filters {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .memberCell {
+    min-width: 0;
   }
 }

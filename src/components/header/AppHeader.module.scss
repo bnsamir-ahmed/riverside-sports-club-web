@@ -67,3 +67,25 @@
   outline: none;
   box-shadow: $focus-ring;
 }
+
+@media (max-width: $bp-mobile) {
+  .header {
+    flex-wrap: wrap;
+    align-items: flex-start;
+    padding-inline: $space-3;
+    gap: $space-2;
+  }
+
+  .title {
+    font-size: $font-size-h2;
+  }
+
+  .user {
+    display: none;
+  }
+
+  .actions {
+    margin-inline-start: auto;
+    gap: $space-2;
+  }
+}

@@ -50,6 +50,13 @@ export type MessageKey =
   | 'members.status.expired'
   | 'members.filterTier'
   | 'members.filterStatus'
+  | 'members.sort'
+  | 'members.sort.nameAsc'
+  | 'members.sort.nameDesc'
+  | 'members.sort.sessionsAsc'
+  | 'members.sort.sessionsDesc'
+  | 'members.sort.totalAsc'
+  | 'members.sort.totalDesc'
   | 'members.empty'
   | 'members.loadError'
   | 'members.retry'
@@ -132,6 +139,13 @@ const en: Record<MessageKey, string> = {
   'members.status.expired': 'Expired',
   'members.filterTier': 'Filter by tier',
   'members.filterStatus': 'Filter by status',
+  'members.sort': 'Sort',
+  'members.sort.nameAsc': 'Name A–Z',
+  'members.sort.nameDesc': 'Name Z–A',
+  'members.sort.sessionsAsc': 'Sessions this month, low to high',
+  'members.sort.sessionsDesc': 'Sessions this month, high to low',
+  'members.sort.totalAsc': 'Total sessions, low to high',
+  'members.sort.totalDesc': 'Total sessions, high to low',
   'members.empty': 'No members match these filters.',
   'members.loadError': "Couldn't load members.",
   'members.retry': 'Retry',
@@ -215,6 +229,13 @@ const ar: Record<MessageKey, string> = {
   'members.status.expired': 'منتهٍ',
   'members.filterTier': 'تصفية حسب الفئة',
   'members.filterStatus': 'تصفية حسب الحالة',
+  'members.sort': 'ترتيب',
+  'members.sort.nameAsc': 'الاسم أ–ي',
+  'members.sort.nameDesc': 'الاسم ي–أ',
+  'members.sort.sessionsAsc': 'حصص هذا الشهر، من الأقل للأعلى',
+  'members.sort.sessionsDesc': 'حصص هذا الشهر، من الأعلى للأقل',
+  'members.sort.totalAsc': 'إجمالي الحصص، من الأقل للأعلى',
+  'members.sort.totalDesc': 'إجمالي الحصص، من الأعلى للأقل',
   'members.empty': 'لا يوجد أعضاء مطابقون لهذه الفلاتر.',
   'members.loadError': 'تعذر تحميل الأعضاء.',
   'members.retry': 'إعادة المحاولة',

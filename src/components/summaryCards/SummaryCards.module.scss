@@ -104,6 +104,14 @@
   }
 }
 
+@media (max-width: $bp-mobile) {
+  .card,
+  .failedCard {
+    padding: $space-3;
+    min-height: 88px;
+  }
+}
+
 @media (max-width: 520px) {
   .row {
     grid-template-columns: 1fr;
